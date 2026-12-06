@@ -102,7 +102,7 @@ window.__VAULT_URLS__ = Object.create(null);
 
   function fetchVault() {
     if (!vaultBufferPromise) {
-      vaultBufferPromise = fetch('vault.bin').then(r => {
+      vaultBufferPromise = fetch('vault.bin?v=5998f556fb', { cache: 'no-cache' }).then(r => {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.arrayBuffer();
       });
